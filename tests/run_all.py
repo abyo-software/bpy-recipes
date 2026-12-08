@@ -81,7 +81,7 @@ def main():
             f.write(f"# Recipe test results\n\nBlender {ver}, `-b --factory-startup`, run {time.strftime('%Y-%m-%d %H:%M')}.\n\n")
             f.write("| test | result | secs | notes |\n|---|---|---|---|\n")
             for n, r in rows:
-                note = "; ".join(r["reasons"])[:200].replace("|", "/").replace("\n", " ") or json.dumps(r.get("measured", {}), default=str)[:200].replace("|", "/")
+                note = "; ".join(r["reasons"])[:200].replace("|", "/").replace("\n", " ") or json.dumps(r.get("measured", {}), default=str).replace(json.dumps(os.path.dirname(HERE))[1:-1], "<repo>")[:200].replace("|", "/")
                 f.write(f"| {n} | {'PASS' if r['pass'] else 'FAIL'} | {r.get('secs', '')} | {note} |\n")
         with open(os.path.join(HERE, "_out", "results.json"), "w", encoding="utf-8") as f:
             json.dump(dict(rows), f, indent=1, default=str)

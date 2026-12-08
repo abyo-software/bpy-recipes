@@ -1,6 +1,6 @@
 # Tested bpy Recipes for Blender
 
-Twelve Agent Skills for Blender jobs that AI agents do often and often get wrong. Each skill gives Claude a short procedure, the Blender 4.x/5.x traps to avoid, and a small bpy script (a "recipe") that does the job **and checks its own result**: the evaluated size of a modifier stack, the number of scattered instances, the camera's view of every corner of the subject, sampled animation values, the volume and watertightness of a part, the contents of an exported glTF file read back. The recipes are plain, readable Python and are tested on Blender 5.2.3 LTS.
+Thirteen Agent Skills for Blender jobs that AI agents do often and often get wrong. Each skill gives Claude a short procedure, the Blender 4.x/5.x traps to avoid, and a small bpy script (a "recipe") that does the job **and checks its own result**: the evaluated size of a modifier stack, the number of scattered instances, the camera's view of every corner of the subject, sampled animation values, the volume and watertightness of a part, the triangle count and loose or non-manifold geometry of a game asset, the contents of an exported glTF file read back. The recipes are plain, readable Python and are tested on Blender 5.2.3 LTS.
 
 Claude only reads a skill's one-line description until a task needs it (about 40 tokens per skill), then reads the steps (about 500 tokens). The recipe itself is run by path, so Claude does not have to read or retype it.
 
@@ -14,6 +14,7 @@ Claude only reads a skill's one-line description until a task needs it (about 40
 | `blender-armature-skinning` | bone chain, binding, IK |
 | `blender-uv-bake` | unwrap + Cycles bake (AO, normal, diffuse, roughness), headless |
 | `blender-gltf-export` | pre-flight checks, export exactly the named objects, read the GLB back |
+| `blender-lowpoly-asset` | low-poly blockout, flat / Smooth by Angle shading, decimate, palette or vertex colours, pivot, polycount report |
 | `blender-camera-framing` | fit the subject in frame, proven by projection |
 | `blender-three-point-light` | key, fill and rim lights, aimed and sized |
 | `blender-keyframes` | interpolation, cycles, NLA, with the Blender 5 slotted-action API |
@@ -83,6 +84,12 @@ Claude uses `blender-precise-modeling`: builds the plate and the hole at real-wo
 
 Claude uses `blender-gltf-export` and runs only its pre-flight check (`preflight()`) on Tree and lists the problems (unapplied or negative scale, missing UVs, shader nodes glTF can't express, missing image files) before anything is written.
 
+**6. Make a low-poly game prop**
+
+> Make a low-poly wooden barrel for a mobile game, flat-coloured with a small palette, ready for Godot.
+
+Claude uses `blender-lowpoly-asset`: blocks it out from an 8-sided cylinder, shades it by angle, puts the colours into one palette texture, sets the origin at the bottom centre, reports the triangle count and any loose or non-manifold geometry, then hands off to `blender-gltf-export`. Whether it looks right is still for you to judge; ask for a preview render.
+
 ## What the plugin reads, writes and sends
 
 - **Reads**: the .blend file or open scene you point it at.
@@ -111,7 +118,7 @@ Questions and bug reports: [GitHub Issues](https://github.com/abyo-software/bpy-
 
 ## Related
 
-The same 12 skills, with extra routing for its own tools, also ship with Blender MCP Pro, a paid MCP server for Blender by the same author. This plugin does not need it and does not call it.
+The same skills, with extra routing for its own tools, also ship with Blender MCP Pro, a paid MCP server for Blender by the same author. This plugin does not need it and does not call it.
 
 ## License
 

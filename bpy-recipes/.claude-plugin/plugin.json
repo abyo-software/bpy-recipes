@@ -1,8 +1,8 @@
 {
   "name": "bpy-recipes",
   "displayName": "Tested bpy Recipes for Blender",
-  "version": "1.1.0",
-  "description": "12 skills for Blender jobs agents often get wrong: modifier stacks, shader nodes, Geometry Nodes scatter, curve arrays, rigs and skinning, UV baking, glTF export, cameras, lights, keyframes and mm-exact modeling. Each skill runs a tested bpy script that checks its own result. Works headless with blender -b or with any Blender tool that runs Python.",
+  "version": "1.2.0",
+  "description": "13 skills for Blender jobs agents often get wrong: modifier stacks, shader nodes, Geometry Nodes scatter, curve arrays, rigs and skinning, UV baking, glTF export, low-poly game assets, cameras, lights, keyframes and mm-exact modeling. Each skill runs a tested bpy script that checks its own result. Works headless with blender -b or with any Blender tool that runs Python.",
   "author": {
     "name": "abyo software",
     "url": "https://abyo.net"
@@ -24,6 +24,8 @@
     "rigging",
     "baking",
     "animation",
-    "3d-printing"
+    "3d-printing",
+    "low-poly",
+    "game-assets"
   ]
 }

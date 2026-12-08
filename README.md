@@ -1,6 +1,6 @@
 # bpy-recipes
 
-A free Claude plugin with 12 Agent Skills for Blender. Each skill runs a tested bpy recipe that checks its own result. The plugin is in [`bpy-recipes/`](bpy-recipes/); its [README](bpy-recipes/README.md) has install steps, examples and troubleshooting.
+A free Claude plugin with 13 Agent Skills for Blender. Each skill runs a tested bpy recipe that checks its own result. The plugin is in [`bpy-recipes/`](bpy-recipes/); its [README](bpy-recipes/README.md) has install steps, examples and troubleshooting.
 
 ```
 /plugin marketplace add abyo-software/bpy-recipes

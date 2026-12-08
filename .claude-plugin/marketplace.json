@@ -11,7 +11,7 @@
     {
       "name": "bpy-recipes",
       "source": "./bpy-recipes",
-      "description": "12 tested bpy recipe skills for Blender: modifier stacks, shader nodes, Geometry Nodes scatter, rigs, UV baking, checked glTF/GLB export, cameras, lights, keyframes/NLA and mm-exact modeling."
+      "description": "13 tested bpy recipe skills for Blender: modifier stacks, shader nodes, Geometry Nodes scatter, rigs, UV baking, checked glTF/GLB export, low-poly game assets, cameras, lights, keyframes/NLA and mm-exact modeling."
     }
   ]
 }
