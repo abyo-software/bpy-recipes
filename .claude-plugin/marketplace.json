@@ -1,0 +1,17 @@
+{
+  "name": "bpy-recipes",
+  "owner": {
+    "name": "abyo software",
+    "url": "https://abyo.net"
+  },
+  "metadata": {
+    "description": "Free Blender skills with tested bpy recipes, by abyo software."
+  },
+  "plugins": [
+    {
+      "name": "bpy-recipes",
+      "source": "./bpy-recipes",
+      "description": "3 tested bpy recipe skills for Blender: modifier stacks, keyframes/NLA with the Blender 5 API, and checked glTF/GLB export."
+    }
+  ]
+}

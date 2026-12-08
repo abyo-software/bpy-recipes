@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+tests/_out/
+.DS_Store
+Thumbs.db
+desktop.ini
+maintainer/

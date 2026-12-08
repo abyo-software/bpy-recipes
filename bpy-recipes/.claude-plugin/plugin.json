@@ -1,0 +1,27 @@
+{
+  "name": "bpy-recipes",
+  "displayName": "Tested bpy Recipes for Blender",
+  "version": "1.0.0",
+  "description": "3 skills for Blender jobs agents often get wrong: modifier stacks in the right order, keyframes and NLA with the Blender 5 animation API, and glTF/GLB export with pre-flight checks and a read-back of the file. Each skill runs a tested bpy script that checks its own result. Works headless with blender -b or with any Blender tool that runs Python.",
+  "author": {
+    "name": "abyo software",
+    "url": "https://abyo.net"
+  },
+  "homepage": "https://github.com/abyo-software/bpy-recipes",
+  "repository": "https://github.com/abyo-software/bpy-recipes",
+  "supportUrl": "https://github.com/abyo-software/bpy-recipes/issues",
+  "documentationUrl": "https://github.com/abyo-software/bpy-recipes/tree/main/bpy-recipes#readme",
+  "privacyPolicyUrl": "https://github.com/abyo-software/bpy-recipes/blob/main/bpy-recipes/PRIVACY.md",
+  "license": "MIT",
+  "keywords": [
+    "blender",
+    "bpy",
+    "3d",
+    "gltf",
+    "glb",
+    "modifiers",
+    "keyframes",
+    "animation",
+    "nla"
+  ]
+}
