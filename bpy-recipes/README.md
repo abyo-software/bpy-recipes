@@ -1,14 +1,23 @@
 # Tested bpy Recipes for Blender
 
-Three Agent Skills for Blender jobs that AI agents do often and often get wrong. Each skill gives Claude a short procedure, the Blender 4.x/5.x traps to avoid, and a small bpy script (a "recipe") that does the job **and checks its own result**: the evaluated size of a modifier stack, sampled animation values, and the contents of the exported glTF file read back. The recipes are plain, readable Python and are tested on Blender 5.2.3 LTS.
+Twelve Agent Skills for Blender jobs that AI agents do often and often get wrong. Each skill gives Claude a short procedure, the Blender 4.x/5.x traps to avoid, and a small bpy script (a "recipe") that does the job **and checks its own result**: the evaluated size of a modifier stack, the number of scattered instances, the camera's view of every corner of the subject, sampled animation values, the volume and watertightness of a part, the contents of an exported glTF file read back. The recipes are plain, readable Python and are tested on Blender 5.2.3 LTS.
 
 Claude only reads a skill's one-line description until a task needs it (about 40 tokens per skill), then reads the steps (about 500 tokens). The recipe itself is run by path, so Claude does not have to read or retype it.
 
 | Skill | What it covers |
 |---|---|
 | `blender-modifier-stack` | modifier order, applied scale, order lint, apply without operators |
-| `blender-keyframes` | interpolation, cycles, NLA, with the Blender 5 slotted-action API |
+| `blender-shader-nodes` | wiring by socket name, Blender 4 input renames, Non-Color maps |
+| `blender-geonodes-scatter` | random or Poisson scatter, align to normal, modifier inputs in 5.x |
+| `blender-curve-array` | Array Fit Curve + Curve modifier |
+| `blender-rig-doctor` | diagnose and fix bone names, Armature modifiers, vertex groups, weights |
+| `blender-armature-skinning` | bone chain, binding, IK |
+| `blender-uv-bake` | unwrap + Cycles bake (AO, normal, diffuse, roughness), headless |
 | `blender-gltf-export` | pre-flight checks, export exactly the named objects, read the GLB back |
+| `blender-camera-framing` | fit the subject in frame, proven by projection |
+| `blender-three-point-light` | key, fill and rim lights, aimed and sized |
+| `blender-keyframes` | interpolation, cycles, NLA, with the Blender 5 slotted-action API |
+| `blender-precise-modeling` | millimetre-exact parts, applied booleans, volume and manifold check |
 
 ## Requirements
 
@@ -62,7 +71,13 @@ Claude uses `blender-keyframes`: keys through the slotted-action API, sets LINEA
 
 Claude uses `blender-modifier-stack`: applies scale first, adds Bevel then Array, warns if the order is unusual, and reports the evaluated size.
 
-**4. Check a model before it goes to the web**
+**4. Model a part for 3D printing to exact millimetres**
+
+> Make a 40 x 20 x 4 mm plate with a 6 mm through-hole in the centre, check that it is watertight, and save it as plate.blend.
+
+Claude uses `blender-precise-modeling`: builds the plate and the hole at real-world scale, applies the boolean, and reports size, volume and non-manifold edges (0 means watertight) before saving to a new file.
+
+**5. Check a model before it goes to the web**
 
 > Before I export Tree as a GLB for a three.js viewer, tell me what in this file glTF can't carry and what I should fix first. Don't export yet.
 
@@ -71,7 +86,7 @@ Claude uses `blender-gltf-export` and runs only its pre-flight check (`preflight
 ## What the plugin reads, writes and sends
 
 - **Reads**: the .blend file or open scene you point it at.
-- **Writes**: only what the task asks for: a new .blend via `_save`, or an exported .glb/.gltf. Paths come from your request.
+- **Writes**: only what the task asks for: a new .blend via `_save`, an exported .glb/.gltf, or a baked PNG texture. Paths come from your request.
 - **Sends**: nothing. The skills and recipes make no network requests and collect no data. See [PRIVACY.md](PRIVACY.md).
 - **Runs**: Blender, with the recipe scripts in `skills/*/scripts/`. You can read every script before use.
 
@@ -96,7 +111,7 @@ Questions and bug reports: [GitHub Issues](https://github.com/abyo-software/bpy-
 
 ## Related
 
-The full set of 12 skills, with MCP tool routing, ships with Blender MCP Pro, a paid MCP server for Blender by the same author. This plugin does not need it and does not call it.
+The same 12 skills, with extra routing for its own tools, also ship with Blender MCP Pro, a paid MCP server for Blender by the same author. This plugin does not need it and does not call it.
 
 ## License
 

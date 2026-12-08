@@ -2,7 +2,7 @@
   "name": "bpy-recipes",
   "displayName": "Tested bpy Recipes for Blender",
   "version": "1.0.0",
-  "description": "3 skills for Blender jobs agents often get wrong: modifier stacks in the right order, keyframes and NLA with the Blender 5 animation API, and glTF/GLB export with pre-flight checks and a read-back of the file. Each skill runs a tested bpy script that checks its own result. Works headless with blender -b or with any Blender tool that runs Python.",
+  "description": "12 skills for Blender jobs agents often get wrong: modifier stacks, shader nodes, Geometry Nodes scatter, curve arrays, rigs and skinning, UV baking, glTF export, cameras, lights, keyframes and mm-exact modeling. Each skill runs a tested bpy script that checks its own result. Works headless with blender -b or with any Blender tool that runs Python.",
   "author": {
     "name": "abyo software",
     "url": "https://abyo.net"
@@ -20,8 +20,10 @@
     "gltf",
     "glb",
     "modifiers",
-    "keyframes",
+    "geometry-nodes",
+    "rigging",
+    "baking",
     "animation",
-    "nla"
+    "3d-printing"
   ]
 }

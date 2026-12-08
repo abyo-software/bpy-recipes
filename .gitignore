@@ -4,4 +4,6 @@ tests/_out/
 .DS_Store
 Thumbs.db
 desktop.ini
-maintainer/
+# maintainer notes stay local (internal notes, local paths); only the icon generator is published
+maintainer/*
+!maintainer/make_icon.py

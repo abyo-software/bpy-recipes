@@ -11,7 +11,7 @@
     {
       "name": "bpy-recipes",
       "source": "./bpy-recipes",
-      "description": "3 tested bpy recipe skills for Blender: modifier stacks, keyframes/NLA with the Blender 5 API, and checked glTF/GLB export."
+      "description": "12 tested bpy recipe skills for Blender: modifier stacks, shader nodes, Geometry Nodes scatter, rigs, UV baking, checked glTF/GLB export, cameras, lights, keyframes/NLA and mm-exact modeling."
     }
   ]
 }

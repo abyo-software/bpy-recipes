@@ -14,7 +14,7 @@ __result__ = run(objects=["Crate"], filepath=r"D:/out/crate.glb")      # strict=
 
 ## Gotchas
 - `use_selection=True` exports the *current selection*; stray selected objects leak in and hidden objects are silently dropped.
-- glTF materials = Principled BSDF + image textures (+ Normal Map, Mix for some cases). Procedural textures, Voronoi/Noise, node groups → bake them to image textures first.
+- glTF materials = Principled BSDF + image textures (+ Normal Map, Mix for some cases). Procedural textures, Voronoi/Noise, node groups → bake to images first (`blender-uv-bake`).
 - Negative scale flips normals in engines. Apply scale.
 - `export_apply=True` applies modifiers on export but then shape keys are dropped.
 - Y-up conversion is on by default (`export_yup`); engines expect it.

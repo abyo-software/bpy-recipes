@@ -8,7 +8,7 @@ def t():
     bpy.ops.mesh.primitive_cube_add(); crate = bpy.context.object; crate.name = "Crate"
     crate.scale = (1, 1, -1)                                    # negative scale -> warning
     crate.modifiers.new("Bevel", "BEVEL")
-    mat = bpy.data.materials.new("CrateMat"); mat.use_nodes = True       # plain bpy: the shader-nodes skill is not in this plugin
+    mat = bpy.data.materials.new("CrateMat"); mat.use_nodes = True       # plain bpy keeps this test independent of the shader-nodes recipe
     mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (1, 0, 0, 1)
     crate.data.materials.append(mat)
     bpy.ops.mesh.primitive_uv_sphere_add(location=(4, 0, 0)); decoy = bpy.context.object; decoy.name = "Decoy"
